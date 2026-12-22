@@ -14,6 +14,7 @@ import type { EventSubmissionService } from './services/eventSubmissionService'
 import type { RestaurantSubmissionService } from './services/restaurantSubmissionService'
 import type { TourSubmissionService } from './services/tourSubmissionService'
 import type { AppLanguage } from './types/content'
+import type { RequestHandler } from 'express'
 
 type AppDependencies = {
   contentService: ContentService
@@ -28,6 +29,7 @@ type AppDependencies = {
   netlifySiteName?: string
   rateLimitWindowMs: number
   rateLimitMaxRequests: number
+  imageTransformHandler: RequestHandler
 }
 
 export function createApp(dependencies: AppDependencies) {
@@ -59,6 +61,7 @@ export function createApp(dependencies: AppDependencies) {
         dependencies.adminAuthService,
       ),
       defaultLanguage: dependencies.defaultLanguage,
+      imageTransformHandler: dependencies.imageTransformHandler,
     }),
   )
   app.use(notFoundHandler)

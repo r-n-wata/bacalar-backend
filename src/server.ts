@@ -17,6 +17,7 @@ import { createAdminModerationService } from './services/adminModerationService'
 import { createContentService } from './services/contentService'
 import { createEventSubmissionService } from './services/eventSubmissionService'
 import { createExternalImageValidator } from './services/externalImageValidation'
+import { createImageTransformHandler } from './services/imageTransformService'
 import { createSupabaseSubmissionMediaService } from './services/mediaService'
 import { createRestaurantSubmissionService } from './services/restaurantSubmissionService'
 import { createTourSubmissionService } from './services/tourSubmissionService'
@@ -117,6 +118,11 @@ async function main() {
     netlifySiteName: env.NETLIFY_SITE_NAME,
     rateLimitWindowMs: env.RATE_LIMIT_WINDOW_MS,
     rateLimitMaxRequests: env.RATE_LIMIT_MAX_REQUESTS,
+    imageTransformHandler: createImageTransformHandler({
+      supabaseUrl: env.SUPABASE_URL,
+      serviceRoleKey: env.SUPABASE_SERVICE_ROLE_KEY,
+      bucketName: env.SUPABASE_STORAGE_BUCKET,
+    }),
   })
 
   const server = app.listen(env.PORT, () => {

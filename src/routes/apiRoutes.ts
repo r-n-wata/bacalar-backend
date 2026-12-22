@@ -11,6 +11,7 @@ import type { EventSubmissionService } from '../services/eventSubmissionService'
 import type { RestaurantSubmissionService } from '../services/restaurantSubmissionService'
 import type { TourSubmissionService } from '../services/tourSubmissionService'
 import type { AppLanguage } from '../types/content'
+import type { RequestHandler } from 'express'
 
 export function createApiRoutes(dependencies: {
   contentService: ContentService
@@ -20,6 +21,7 @@ export function createApiRoutes(dependencies: {
   adminModerationService: AdminModerationService
   adminAuthMiddleware: RequestHandler
   defaultLanguage: AppLanguage
+  imageTransformHandler: RequestHandler
 }) {
   const router = Router()
   const contentController = createContentController(dependencies)
@@ -34,6 +36,7 @@ export function createApiRoutes(dependencies: {
   )
 
   router.get('/health', getHealth)
+  router.get('/images/transform', dependencies.imageTransformHandler)
   router.get('/home', contentController.getHome)
   router.get('/events', contentController.getEvents)
   router.get('/events/:id', contentController.getEventDetail)
