@@ -11,7 +11,6 @@ import type { EventSubmissionService } from '../services/eventSubmissionService'
 import type { RestaurantSubmissionService } from '../services/restaurantSubmissionService'
 import type { TourSubmissionService } from '../services/tourSubmissionService'
 import type { AppLanguage } from '../types/content'
-import type { RequestHandler } from 'express'
 
 export function createApiRoutes(dependencies: {
   contentService: ContentService
