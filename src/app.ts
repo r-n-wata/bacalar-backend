@@ -13,6 +13,7 @@ import type { AdminModerationService } from './services/adminModerationService'
 import type { EventSubmissionService } from './services/eventSubmissionService'
 import type { RestaurantSubmissionService } from './services/restaurantSubmissionService'
 import type { TourSubmissionService } from './services/tourSubmissionService'
+import type { FeedbackService } from './types/feedback'
 import type { AppLanguage } from './types/content'
 import type { RequestHandler } from 'express'
 
@@ -21,6 +22,7 @@ type AppDependencies = {
   eventSubmissionService: EventSubmissionService
   restaurantSubmissionService: RestaurantSubmissionService
   tourSubmissionService: TourSubmissionService
+  feedbackService: FeedbackService
   adminModerationService: AdminModerationService
   adminAuthService: AdminAuthService
   logger: Logger
@@ -56,6 +58,7 @@ export function createApp(dependencies: AppDependencies) {
       eventSubmissionService: dependencies.eventSubmissionService,
       restaurantSubmissionService: dependencies.restaurantSubmissionService,
       tourSubmissionService: dependencies.tourSubmissionService,
+      feedbackService: dependencies.feedbackService,
       adminModerationService: dependencies.adminModerationService,
       adminAuthMiddleware: createAdminAuthMiddleware(
         dependencies.adminAuthService,
