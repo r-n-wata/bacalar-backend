@@ -17,6 +17,7 @@ import { createAdminModerationService } from './services/adminModerationService'
 import { createContentService } from './services/contentService'
 import { createEventSubmissionService } from './services/eventSubmissionService'
 import { createExternalImageValidator } from './services/externalImageValidation'
+import { createFeedbackService } from './services/feedbackService'
 import { createImageTransformHandler } from './services/imageTransformService'
 import { createSupabaseSubmissionMediaService } from './services/mediaService'
 import { createRestaurantSubmissionService } from './services/restaurantSubmissionService'
@@ -70,6 +71,14 @@ async function main() {
     smtpUser: env.SMTP_USER,
     smtpPassword: env.SMTP_PASSWORD,
   })
+  const feedbackService = createFeedbackService(logger, {
+    toEmail: 'suenobacalar@gmail.com',
+    fromEmail: env.NOTIFICATION_FROM_EMAIL,
+    smtpHost: env.SMTP_HOST,
+    smtpPort: env.SMTP_PORT,
+    smtpUser: env.SMTP_USER,
+    smtpPassword: env.SMTP_PASSWORD,
+  })
   const externalImageValidator = createExternalImageValidator(logger, {
     timeoutMs: env.EXTERNAL_IMAGE_VALIDATION_TIMEOUT_MS,
   })
@@ -110,6 +119,7 @@ async function main() {
     eventSubmissionService,
     restaurantSubmissionService,
     tourSubmissionService,
+    feedbackService,
     adminModerationService,
     adminAuthService,
     logger,

@@ -4,12 +4,15 @@ import { createContentController } from '../controllers/contentController'
 import { createEventSubmissionController } from '../controllers/eventSubmissionController'
 import { createRestaurantSubmissionController } from '../controllers/restaurantSubmissionController'
 import { createTourSubmissionController } from '../controllers/tourSubmissionController'
+import { createFeedbackController } from '../controllers/feedbackController'
+import { createRateLimitMiddleware } from '../middlewares/rateLimit'
 import { createAdminRoutes } from './adminRoutes'
 import type { ContentService } from '../services/contentService'
 import type { AdminModerationService } from '../services/adminModerationService'
 import type { EventSubmissionService } from '../services/eventSubmissionService'
 import type { RestaurantSubmissionService } from '../services/restaurantSubmissionService'
 import type { TourSubmissionService } from '../services/tourSubmissionService'
+import type { FeedbackService } from '../types/feedback'
 import type { AppLanguage } from '../types/content'
 
 export function createApiRoutes(dependencies: {
@@ -17,6 +20,7 @@ export function createApiRoutes(dependencies: {
   eventSubmissionService: EventSubmissionService
   restaurantSubmissionService: RestaurantSubmissionService
   tourSubmissionService: TourSubmissionService
+  feedbackService: FeedbackService
   adminModerationService: AdminModerationService
   adminAuthMiddleware: RequestHandler
   defaultLanguage: AppLanguage
@@ -33,6 +37,7 @@ export function createApiRoutes(dependencies: {
   const tourSubmissionController = createTourSubmissionController(
     dependencies.tourSubmissionService,
   )
+  const feedbackController = createFeedbackController(dependencies.feedbackService)
 
   router.get('/health', getHealth)
   router.get('/images/transform', dependencies.imageTransformHandler)
@@ -51,6 +56,11 @@ export function createApiRoutes(dependencies: {
   )
   router.post('/tour-submissions', tourSubmissionController.createSubmission)
   router.post('/tour-submissions/upload', tourSubmissionController.prepareUpload)
+  router.post(
+    '/feedback',
+    createRateLimitMiddleware({ windowMs: 60_000, maxRequests: 5 }),
+    feedbackController.submitFeedback,
+  )
   router.get('/restaurants', contentController.getRestaurants)
   router.get('/restaurants/:id', contentController.getRestaurantDetail)
   router.get('/tours', contentController.getTours)
